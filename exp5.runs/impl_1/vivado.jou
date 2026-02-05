@@ -1,0 +1,24 @@
+#-----------------------------------------------------------
+# Vivado v2025.1 (64-bit)
+# SW Build 6140274 on Wed May 21 22:58:25 MDT 2025
+# IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+# SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+# Start of session at: Wed Feb  4 20:29:05 2026
+# Process ID         : 1957847
+# Current directory  : /home/jchan/School/W2026/CPE233/exp5/exp5.runs/impl_1
+# Command line       : vivado -log OTTER_Wrapper.vdi -applog -product Vivado -messageDb vivado.pb -mode batch -source OTTER_Wrapper.tcl -notrace
+# Log file           : /home/jchan/School/W2026/CPE233/exp5/exp5.runs/impl_1/OTTER_Wrapper.vdi
+# Journal file       : /home/jchan/School/W2026/CPE233/exp5/exp5.runs/impl_1/vivado.jou
+# Running On         : arkos
+# Platform           : unknown
+# Operating System   : unknown
+# Processor Detail   : Intel(R) Core(TM) Ultra 7 155H
+# CPU Frequency      : 3103.351 MHz
+# CPU Physical cores : 16
+# CPU Logical cores  : 22
+# Host memory        : 16182 MB
+# Swap memory        : 21474 MB
+# Total Virtual      : 37657 MB
+# Available Virtual  : 15781 MB
+#-----------------------------------------------------------
+source OTTER_Wrapper.tcl -notrace
