@@ -127,7 +127,7 @@ module CU_DCDR(
             ALU_FUN = 4'b0000;      // add
             srcA_SEL = 1'b0;        // rs1
             srcB_SEL = 2'b01;       // I-type immediate
-            RF_SEL = 2'b11;         // ALU's output
+            RF_SEL = 2'b10;         // load FROM memory TO reg file
          end
 
          STORE:

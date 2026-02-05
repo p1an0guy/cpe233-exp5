@@ -15,6 +15,7 @@ module exp4 (
     input PCWrite,
     input [1:0] pcSource,
     input [31:0] rs,
+    input [31:0] ir,
 
     output [31:0] u_type_imm,
     output [31:0] s_type_imm,
@@ -24,7 +25,6 @@ module exp4 (
     output [31:0] jal,
     output [31:0] branch,
     output [31:0] jalr,
-    output [31:0] ir,
     output [31:0] pc_data,
     output [31:0] pc_plus4
 );
@@ -57,23 +57,6 @@ module exp4 (
       .D2   (branch),
       .D3   (jal),
       .D_OUT(mux_out)
-  );
-
-  // MEMORY MODULE
-  Memory OTTER_MEMORY (
-      .MEM_CLK  (clk),
-      .MEM_RDEN1(1'b1),
-      .MEM_RDEN2(1'b0),
-      .MEM_WE2  (1'b0),
-      .MEM_ADDR1(pc_data[15:2]),
-      .MEM_ADDR2(0),
-      .MEM_DIN2 (0),
-      .MEM_SIZE (2'b10),
-      .MEM_SIGN (1'b0),
-      .IO_IN    (0),
-      .IO_WR    (),
-      .MEM_DOUT1(ir),
-      .MEM_DOUT2()
   );
 
   // IMMEDIATE GENERATION

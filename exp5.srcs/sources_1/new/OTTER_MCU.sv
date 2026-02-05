@@ -25,7 +25,7 @@ module OTTER_MCU (
   wire [31:0] rs1, rs2;
   wire [31:0] DOUT2;
   wire [31:0] u_type_imm, s_type_imm, i_type_imm, j_type_imm, b_type_imm;
-  wire [31:0] PC, jal, branch, jalr, ir;
+  wire [31:0] PC, PC_plus4, jal, branch, jalr, ir;
   wire [1:0] RF_SEL, PC_SEL;
   wire RF_WE, PC_WE;
   wire [ 3:0] ALU_FUN;
@@ -33,6 +33,7 @@ module OTTER_MCU (
   wire [31:0] ALU_srcA, ALU_srcB;
   wire srcA_SEL;
   wire [1:0] srcB_SEL;
+  wire [31:0] w_data;
   wire reset;  // separate reset from CU_FSM going to PC
 
   // Memory Module
@@ -57,7 +58,7 @@ module OTTER_MCU (
       .n(32)
   ) reg_mux (
       .SEL  (RF_SEL),
-      .D0   (PC),
+      .D0   (PC_plus4),
       .D1   (32'd0),
       .D2   (DOUT2),
       .D3   (ALU_RESULT),
@@ -69,7 +70,7 @@ module OTTER_MCU (
       .w_data(w_data),
       .clk   (clk),
       .en    (RF_WE),
-      .adr1  (ir[19:5]),
+      .adr1  (ir[19:15]),
       .adr2  (ir[24:20]),
       .w_adr (ir[11:7]),
       .rs1   (rs1),
@@ -93,8 +94,9 @@ module OTTER_MCU (
       .jal(jal),
       .branch(branch),
       .jalr(jalr),
-      .ir(),
-      .pc_data(PC)
+      .ir(ir),
+      .pc_data(PC),
+      .pc_plus4(PC_plus4)
   );
 
 

@@ -112,15 +112,15 @@ module CU_FSM(
                 case (OPCODE)
                     LOAD:
                        begin
-                          RF_WE = 1'b0;
-                          memRDEN2 = 1'b1;
-                          PC_WE = 1'b0;
-                          NS = st_WB;
+                          RF_WE = 1'b0;         // load will be on in the writeback state
+                          memRDEN2 = 1'b1;      // data from memory to be loaded into the register
+                          NS = st_WB;           // load instructions require third state
                        end
 
                     STORE:
                        begin
-                          RF_WE = 1'b1;
+                          RF_WE = 1'b0;         // we're storing from RF into memory
+                          memWE2 = 1'b1;
                           NS = st_FET;
                        end
 
@@ -131,7 +131,7 @@ module CU_FSM(
 
                     LUI:
                       begin
-                          RF_WE = 1'b0;
+                          RF_WE = 1'b1;
                           NS = st_FET;
                       end
 
@@ -141,16 +141,21 @@ module CU_FSM(
                           NS = st_FET;
                       end
 
-
                     OP_IMM:  // addi
                        begin
-                          RF_WE = 1'b0;
+                          RF_WE = 1'b1;
                           NS = st_FET;
                        end
 
+                    OP_RG3:  // add
+                        begin
+                          RF_WE = 1'b1;
+                          NS = st_FET;
+                        end
+
                     JAL:
                         begin
-                          RF_WE = 1'b0;
+                          RF_WE = 1'b1;
                           NS = st_FET;
                         end
 
